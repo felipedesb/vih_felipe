@@ -7,6 +7,9 @@
   <title>Felipe &amp; Vih</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- Leaflet (Mapa Interativo) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
   <style>
     :root {
       --bg: #eef5fc;
@@ -102,10 +105,7 @@
       padding: 40px 16px 120px;
     }
 
-    header {
-      text-align: center;
-      margin-bottom: 32px;
-    }
+    header { text-align: center; margin-bottom: 32px; }
     header .ohana {
       display: inline-block;
       font-size: 0.82rem;
@@ -124,11 +124,7 @@
       color: var(--stitch-dark);
       line-height: 1.15;
     }
-    header p {
-      color: var(--muted);
-      margin-top: 8px;
-      font-size: 0.98rem;
-    }
+    header p { color: var(--muted); margin-top: 8px; font-size: 0.98rem; }
 
     /* Player flutuante */
     #music-player {
@@ -218,8 +214,43 @@
       font-size: 0.88rem;
       color: var(--stitch-blue);
       font-weight: 700;
-      margin: -10px 0 18px;
+      margin: -10px 0 16px;
     }
+
+    /* Mapa Interativo */
+    .map-wrapper {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: 0 8px 22px rgba(37, 75, 115, 0.08);
+    }
+    #map {
+      height: 360px;
+      width: 100%;
+      border-radius: 16px;
+      border: 1.5px solid var(--stitch-soft);
+      z-index: 1;
+    }
+    .map-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    .map-btns button {
+      background: var(--bg);
+      border: 1.5px solid var(--stitch-soft);
+      color: var(--stitch-dark);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .map-btns button:hover { background: var(--bg-accent); }
 
     .timeline {
       display: flex;
@@ -227,7 +258,6 @@
       gap: 24px;
     }
 
-    /* Polaroid comum (com flip opcional nas especiais) */
     .photo-card {
       background: var(--card);
       border-radius: 22px;
@@ -272,7 +302,7 @@
       color: #b85370;
     }
 
-    /* Polaroid Flip (destaque interativo) */
+    /* Polaroid Flip (Piên — O Pedido) */
     .flip-card {
       perspective: 1000px;
       max-width: 380px;
@@ -338,7 +368,7 @@
     }
     .flip-back p { color: var(--text); font-size: 0.96rem; line-height: 1.6; }
 
-    /* Card em construção — Viagem para Aparecida */
+    /* Card em construção — Aparecida */
     .photo-card.coming-soon {
       background: linear-gradient(145deg, #f4f9ff 0%, #ffffff 100%);
       border: 2px dashed var(--stitch-blue);
@@ -424,11 +454,7 @@
       box-shadow: 0 6px 16px rgba(37, 75, 115, 0.06);
     }
     .coupon-icon { font-size: 2rem; }
-    .coupon h4 {
-      font-family: 'Fredoka', sans-serif;
-      color: var(--stitch-dark);
-      font-size: 1.05rem;
-    }
+    .coupon h4 { font-family: 'Fredoka', sans-serif; color: var(--stitch-dark); font-size: 1.05rem; }
     .coupon p { font-size: 0.85rem; color: var(--muted); }
     .btn-redeem {
       background: var(--stitch-blue);
@@ -444,6 +470,7 @@
     }
     .btn-redeem:hover { background: var(--stitch-dark); }
 
+    /* Carta final + efeito máquina de escrever */
     .final-letter {
       margin-top: 44px;
       background: #fff;
@@ -452,22 +479,68 @@
       padding: 28px 22px;
       text-align: center;
       box-shadow: 0 8px 22px rgba(37, 75, 115, 0.06);
+      min-height: 210px;
     }
     .final-letter h2 {
       font-family: 'Fredoka', sans-serif;
       font-size: 1.9rem;
       color: var(--stitch-dark);
-      margin-bottom: 12px;
+      margin-bottom: 14px;
     }
-    .final-letter p {
-      font-size: 0.96rem;
-      line-height: 1.65;
+    #typed-letter {
+      font-size: 0.98rem;
+      line-height: 1.7;
       color: var(--text);
-      margin-bottom: 12px;
+      white-space: pre-line;
+      min-height: 90px;
     }
+    .letter-sign {
+      color: var(--stitch-blue);
+      font-weight: 700;
+      margin-top: 14px;
+      opacity: 0;
+      transition: opacity 0.8s ease;
+    }
+    .letter-sign.show { opacity: 1; }
+
+    /* Botão chuva de corações */
+    .hearts-btn-wrap {
+      text-align: center;
+      margin-top: 26px;
+    }
+    .btn-hearts {
+      background: linear-gradient(135deg, var(--stitch-blue) 0%, #d47a9a 100%);
+      color: #fff;
+      border: none;
+      padding: 13px 26px;
+      border-radius: 99px;
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(76, 134, 198, 0.28);
+      transition: transform 0.2s ease;
+    }
+    .btn-hearts:active { transform: scale(0.95); }
+
+    /* Animação dos corações caindo */
+    .falling-heart {
+      position: fixed;
+      top: -40px;
+      font-size: 1.6rem;
+      pointer-events: none;
+      z-index: 9999;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0.2;
+      }
+    }
+
     footer {
       text-align: center;
-      margin-top: 32px;
+      margin-top: 28px;
       font-size: 0.82rem;
       color: var(--muted);
     }
@@ -510,6 +583,14 @@
         <div class="counter-sub">Desde o primeiro oi</div>
       </div>
     </section>
+
+    <!-- MAPA INTERATIVO -->
+    <h2 class="section-title">Nossos cantinhos &amp; viagens</h2>
+    <p class="section-hint">Toque em qualquer lugar abaixo pra voar até ele no mapa 🗺️</p>
+    <div class="map-wrapper">
+      <div id="map"></div>
+      <div class="map-btns" id="map-btns"></div>
+    </div>
 
     <h2 class="section-title">Nossas fotos</h2>
 
@@ -578,7 +659,7 @@
           </div>
           <div class="flip-back">
             <h4>O dia do pedido 💙</h4>
-            <p>Foi o dia que a gente começou a namorar de verdade. Um dos momentos mais especiais desse ano — obrigado por ter dito sim!</p>
+            <p>Naquela casa de container com hidromassagem, onde até assistimos à Copa à noite! O dia em que a gente começou a namorar de verdade — obrigado por ter dito sim.</p>
             <span style="margin-top: 14px; font-size: 0.8rem; color: var(--muted);">(Toque de novo para voltar)</span>
           </div>
         </div>
@@ -616,7 +697,7 @@
         <div class="photo-info">
           <span class="photo-tag">13/09/2026</span>
           <h4>Pomerode — Nugali</h4>
-          <p>Passeio bom demais antes da maratona do parque no dia seguinte.</p>
+          <p>Depois seguimos pra microcasa em Blumenau antes da maratona do parque no dia seguinte.</p>
         </div>
       </article>
 
@@ -722,7 +803,7 @@
         <div class="photo-info">
           <span class="photo-tag">26/12/2026 • Próximo capítulo</span>
           <h4>Nossa viagem pra Aparecida</h4>
-          <p>Se Deus quiser, logo depois do Natal a gente pega a estrada rumo ao santuário de nossa mãezinha. Esse espaço já tá reservado pras próximas fotos!</p>
+          <p>Acampando no camping da Canção Nova e visitando o santuário de nossa mãezinha por dois dias. Esse espaço já tá reservado pras próximas fotos!</p>
         </div>
       </article>
     </section>
@@ -759,16 +840,17 @@
       </div>
     </div>
 
-    <section class="final-letter">
+    <!-- CARTA FINAL COM MÁQUINA DE ESCREVER -->
+    <section class="final-letter" id="final-letter-section">
       <h2>Te amo, fofa!</h2>
-      <p>
-        Quis fazer uma coisa simples, só pra você guardar e abrir sempre que der vontade.
-      </p>
-      <p>
-        Obrigado por cada risada, cada viagem e por estar comigo nesse ano. Que venham muitos outros.
-      </p>
-      <p style="color: var(--stitch-blue); font-weight: 700;">— Felipe 💙</p>
+      <p id="typed-letter"></p>
+      <p class="letter-sign" id="letter-sign">— Felipe 💙</p>
     </section>
+
+    <!-- BOTÃO CHUVA DE CORAÇÕES -->
+    <div class="hearts-btn-wrap">
+      <button class="btn-hearts" onclick="launchHearts()">Modo surpresa: Chuva de corações 💙💗</button>
+    </div>
 
     <footer>
       Feito pra Vithória • 2026
@@ -776,6 +858,7 @@
   </main>
 
   <script>
+    // ===== CONTADORES =====
     const datingStart = new Date('2026-06-13T00:00:00');
     const talkingStart = new Date('2026-01-25T00:00:00');
     const tripDate = new Date('2026-12-26T04:00:00');
@@ -817,6 +900,7 @@
     setInterval(updateCounters, 1000);
     updateCounters();
 
+    // ===== MÚSICA =====
     const playlist = [
       { title: "Incondicional", src: "musica1.mp3" },
       { title: "Cantada", src: "musica2.mp3" },
@@ -843,11 +927,7 @@
       document.getElementById('intro-screen').classList.add('hidden');
       loadTrack(0);
       musicPlayer.style.display = 'flex';
-      music.play().then(() => {
-        playPauseBtn.textContent = '⏸';
-      }).catch(() => {
-        playPauseBtn.textContent = '▶';
-      });
+      music.play().then(() => { playPauseBtn.textContent = '⏸'; }).catch(() => { playPauseBtn.textContent = '▶'; });
     }
 
     function toggleMusic() {
@@ -869,7 +949,7 @@
       musicTitle.textContent = "Erro ao carregar " + playlist[currentTrack].src;
     });
 
-    // Raspadinha
+    // ===== RASPADINHA =====
     const canvas = document.getElementById('scratch-canvas');
     const ctx = canvas.getContext('2d');
     ctx.fillStyle = '#4c86c6';
@@ -900,6 +980,104 @@
     canvas.addEventListener('touchstart', (e) => { scratching = true; scratch(e); });
     canvas.addEventListener('touchend', () => scratching = false);
     canvas.addEventListener('touchmove', (e) => { e.preventDefault(); scratch(e); }, { passive: false });
+
+    // ===== MAPA INTERATIVO (com proteção try/catch) =====
+    try {
+      const locais = [
+        { coords: [-25.986320, -48.890657], titulo: "Sítio (Garuva)", desc: "Vários fins de semana você já fez a parceria de ir lá me ajudar! 💙" },
+        { coords: [-26.3045, -48.8487], titulo: "Minha casa (Joinville)", desc: "Blandina S. Pereira, 175 — onde você costuma vir nos fins de semana." },
+        { coords: [-26.352218, -48.822868], titulo: "Sua casa (João Costa)", desc: "R. Colombo, 1295 — todo domingo te levando de moto! 🏍️" },
+        { coords: [-26.2503, -49.3789], titulo: "São Bento do Sul", desc: "Parada na escadaria rumo a Piên." },
+        { coords: [-26.0983, -49.4292], titulo: "Piên (Casa de Container)", desc: "Onde rolou o pedido — 13/06/2026! E assistimos à Copa dentro da hidromassagem à noite. 💍" },
+        { coords: [-26.7408, -49.1766], titulo: "Pomerode (Nugali)", desc: "Primeira parada da viagem de setembro!" },
+        { coords: [-26.8615, -49.0928], titulo: "Blumenau (Airbnb)", desc: "Microcasa (Rua Oscar Dickmann, 106) — 13 a 14/09 antes do parque." },
+        { coords: [-26.7944, -48.6130], titulo: "Beto Carrero", desc: "Dia incrível no parque — 14/09/2026! 🎢" },
+        { coords: [-26.7640, -48.6694], titulo: "Piçarras", desc: "Viagem pra praia! 🏖️" },
+        { coords: [-25.8825, -48.5747], titulo: "Guaratuba (Cristo)", desc: "Praia do Cristo! 🌊" },
+        { coords: [-26.2427, -48.6382], titulo: "São Francisco do Sul", desc: "Praia e pôr do sol de moto! ☀️" },
+        { coords: [-22.6517, -45.0089], titulo: "Canção Nova / Aparecida", desc: "Acampar na Canção Nova + 2 dias visitando Aparecida — 26/12/2026! 🙏" }
+      ];
+
+      const map = L.map('map').setView([-26.25, -48.9], 8);
+      L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; OpenStreetMap'
+      }).addTo(map);
+
+      const btns = document.getElementById('map-btns');
+      locais.forEach(p => {
+        const marker = L.marker(p.coords).addTo(map)
+          .bindPopup(`<b>${p.titulo}</b><br>${p.desc}`);
+        const b = document.createElement('button');
+        b.textContent = p.titulo.split(' (')[0];
+        b.onclick = () => {
+          map.flyTo(p.coords, 12, { duration: 0.9 });
+          marker.openPopup();
+        };
+        btns.appendChild(b);
+      });
+
+      // Linha pontilhada saindo de Joinville até Aparecida/Canção Nova
+      L.polyline([
+        [-26.3045, -48.8487],
+        [-22.6517, -45.0089]
+      ], { color: '#4c86c6', weight: 3, dashArray: '8, 8' }).addTo(map);
+
+      const verTudo = document.createElement('button');
+      verTudo.textContent = 'Ver tudo';
+      verTudo.onclick = () => map.flyTo([-25.2, -47.5], 6, { duration: 0.9 });
+      btns.appendChild(verTudo);
+    } catch (err) {
+      document.getElementById('map').innerHTML =
+        '<div style="display:flex;align-items:center;justify-content:center;height:100%;color:#62768c;font-size:0.9rem;text-align:center;padding:16px;">Mapa indisponível sem internet, mas todo o resto da página funciona normalmente 💙</div>';
+    }
+
+    // ===== MÁQUINA DE ESCREVER NA CARTA FINAL =====
+    const letterText =
+      "Quis fazer uma coisa simples, só pra você guardar e abrir sempre que der vontade.\n\n" +
+      "Obrigado por cada risada, cada viagem, cada parceria no sítio e por estar comigo nesse ano. Que venham muitos outros!";
+    let typedStarted = false;
+
+    function startTypewriter() {
+      if (typedStarted) return;
+      typedStarted = true;
+      const el = document.getElementById('typed-letter');
+      const sign = document.getElementById('letter-sign');
+      let i = 0;
+      const timer = setInterval(() => {
+        el.textContent += letterText.charAt(i);
+        i++;
+        if (i >= letterText.length) {
+          clearInterval(timer);
+          sign.classList.add('show');
+        }
+      }, 32);
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      if (entries[0].isIntersecting) {
+        startTypewriter();
+        observer.disconnect();
+      }
+    }, { threshold: 0.35 });
+    observer.observe(document.getElementById('final-letter-section'));
+
+    // ===== CHUVA DE CORAÇÕES =====
+    function launchHearts() {
+      const emojis = ['💙', '💗', '🩵', '💕', '✨'];
+      for (let i = 0; i < 36; i++) {
+        setTimeout(() => {
+          const heart = document.createElement('span');
+          heart.className = 'falling-heart';
+          heart.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+          heart.style.left = Math.random() * 100 + 'vw';
+          const dur = 2.4 + Math.random() * 2.2;
+          heart.style.animationDuration = dur + 's';
+          heart.style.fontSize = (1.2 + Math.random() * 1.1) + 'rem';
+          document.body.appendChild(heart);
+          setTimeout(() => heart.remove(), dur * 1000 + 200);
+        }, i * 65);
+      }
+    }
   </script>
 </body>
 </html>
