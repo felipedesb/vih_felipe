@@ -38,6 +38,15 @@
       overflow-x: hidden;
     }
 
+    /* Imagens do Stitch sem fundo branco */
+    .stitch-sticker {
+      mix-blend-mode: multiply;
+      pointer-events: none;
+      user-select: none;
+      display: block;
+      margin: 0 auto;
+    }
+
     /* Tela inicial */
     #intro-screen {
       position: fixed;
@@ -57,6 +66,16 @@
       visibility: hidden;
       pointer-events: none;
     }
+    .intro-stitch {
+      width: 210px;
+      max-width: 70vw;
+      margin-bottom: 12px;
+      animation: floatStitch 3s ease-in-out infinite;
+    }
+    @keyframes floatStitch {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
     .stitch-badge {
       display: inline-block;
       background: #fff;
@@ -66,18 +85,18 @@
       font-weight: 700;
       padding: 6px 14px;
       border-radius: 99px;
-      margin-bottom: 16px;
+      margin-bottom: 12px;
     }
     #intro-screen h1 {
       font-family: 'Fredoka', sans-serif;
       font-size: 2.3rem;
       color: var(--stitch-dark);
-      margin-bottom: 10px;
+      margin-bottom: 8px;
     }
     #intro-screen p {
       color: var(--muted);
       max-width: 320px;
-      margin-bottom: 28px;
+      margin-bottom: 24px;
       font-size: 1rem;
       line-height: 1.5;
     }
@@ -102,10 +121,14 @@
     main {
       max-width: 680px;
       margin: 0 auto;
-      padding: 40px 16px 120px;
+      padding: 36px 16px 120px;
     }
 
-    header { text-align: center; margin-bottom: 32px; }
+    header { text-align: center; margin-bottom: 28px; }
+    .header-stitch {
+      width: 145px;
+      margin-bottom: 6px;
+    }
     header .ohana {
       display: inline-block;
       font-size: 0.82rem;
@@ -177,7 +200,7 @@
       display: grid;
       grid-template-columns: 1fr;
       gap: 12px;
-      margin-bottom: 36px;
+      margin-bottom: 32px;
     }
     .counter-box {
       background: var(--card);
@@ -216,41 +239,6 @@
       font-weight: 700;
       margin: -10px 0 16px;
     }
-
-    /* Mapa Interativo */
-    .map-wrapper {
-      background: #fff;
-      border: 1.5px solid var(--border);
-      border-radius: 22px;
-      padding: 12px;
-      box-shadow: 0 8px 22px rgba(37, 75, 115, 0.08);
-    }
-    #map {
-      height: 360px;
-      width: 100%;
-      border-radius: 16px;
-      border: 1.5px solid var(--stitch-soft);
-      z-index: 1;
-    }
-    .map-btns {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 7px;
-      justify-content: center;
-      margin-top: 12px;
-    }
-    .map-btns button {
-      background: var(--bg);
-      border: 1.5px solid var(--stitch-soft);
-      color: var(--stitch-dark);
-      padding: 6px 12px;
-      border-radius: 99px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: background 0.2s ease;
-    }
-    .map-btns button:hover { background: var(--bg-accent); }
 
     .timeline {
       display: flex;
@@ -434,39 +422,36 @@
       touch-action: none;
     }
 
-    /* Vales do Amor */
-    .coupons-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
-      gap: 14px;
-      margin-top: 10px;
-    }
-    .coupon {
+    /* Vale único centralizado */
+    .coupon-single {
+      max-width: 320px;
+      margin: 10px auto 0;
       background: #fff;
       border: 2px dashed var(--stitch-blue);
-      border-radius: 18px;
-      padding: 18px;
+      border-radius: 20px;
+      padding: 22px;
       text-align: center;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      align-items: center;
       gap: 10px;
-      box-shadow: 0 6px 16px rgba(37, 75, 115, 0.06);
+      box-shadow: 0 6px 16px rgba(37, 75, 115, 0.07);
     }
-    .coupon-icon { font-size: 2rem; }
-    .coupon h4 { font-family: 'Fredoka', sans-serif; color: var(--stitch-dark); font-size: 1.05rem; }
-    .coupon p { font-size: 0.85rem; color: var(--muted); }
+    .coupon-icon { font-size: 2.3rem; }
+    .coupon-single h4 { font-family: 'Fredoka', sans-serif; color: var(--stitch-dark); font-size: 1.15rem; }
+    .coupon-single p { font-size: 0.9rem; color: var(--muted); }
     .btn-redeem {
       background: var(--stitch-blue);
       color: #fff;
       border: none;
-      padding: 10px 14px;
+      padding: 11px 22px;
       border-radius: 99px;
       font-weight: 700;
-      font-size: 0.84rem;
+      font-size: 0.88rem;
       cursor: pointer;
       text-decoration: none;
       display: inline-block;
+      margin-top: 4px;
     }
     .btn-redeem:hover { background: var(--stitch-dark); }
 
@@ -503,10 +488,45 @@
     }
     .letter-sign.show { opacity: 1; }
 
+    /* Mapa Interativo no final */
+    .map-wrapper {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: 0 8px 22px rgba(37, 75, 115, 0.08);
+    }
+    #map {
+      height: 360px;
+      width: 100%;
+      border-radius: 16px;
+      border: 1.5px solid var(--stitch-soft);
+      z-index: 1;
+    }
+    .map-btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 7px;
+      justify-content: center;
+      margin-top: 12px;
+    }
+    .map-btns button {
+      background: var(--bg);
+      border: 1.5px solid var(--stitch-soft);
+      color: var(--stitch-dark);
+      padding: 6px 12px;
+      border-radius: 99px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .map-btns button:hover { background: var(--bg-accent); }
+
     /* Botão chuva de corações */
     .hearts-btn-wrap {
       text-align: center;
-      margin-top: 26px;
+      margin-top: 32px;
     }
     .btn-hearts {
       background: linear-gradient(135deg, var(--stitch-blue) 0%, #d47a9a 100%);
@@ -522,7 +542,6 @@
     }
     .btn-hearts:active { transform: scale(0.95); }
 
-    /* Animação dos corações caindo */
     .falling-heart {
       position: fixed;
       top: -40px;
@@ -548,7 +567,9 @@
 </head>
 <body>
 
+  <!-- TELA INICIAL COM STITCH & ANGEL -->
   <div id="intro-screen">
+    <img src="fotos/stitch-casal.jpg" alt="Stitch e Angel" class="stitch-sticker intro-stitch" />
     <span class="stitch-badge">Te amo, fofinha 💙</span>
     <h1>Oi, Amor!</h1>
     <p>Fiz essa página pra juntar algumas fotos de 2026. Que excelente ano que Deus nos permitiu viver!</p>
@@ -566,6 +587,7 @@
 
   <main>
     <header>
+      <img src="fotos/stitch-love.jpg" alt="Stitch desenhando Love" class="stitch-sticker header-stitch" />
       <div class="ohana">Felipe &amp; Vih</div>
       <h1>Nossa História</h1>
       <p>Tudo que a gente já viveu junto em 2026.</p>
@@ -583,14 +605,6 @@
         <div class="counter-sub">Desde o primeiro oi</div>
       </div>
     </section>
-
-    <!-- MAPA INTERATIVO -->
-    <h2 class="section-title">Nossos cantinhos &amp; viagens</h2>
-    <p class="section-hint">Toque em qualquer lugar abaixo pra voar até ele no mapa 🗺️</p>
-    <div class="map-wrapper">
-      <div id="map"></div>
-      <div class="map-btns" id="map-btns"></div>
-    </div>
 
     <h2 class="section-title">Nossas fotos</h2>
 
@@ -697,7 +711,7 @@
         <div class="photo-info">
           <span class="photo-tag">13/09/2026</span>
           <h4>Pomerode — Nugali</h4>
-          <p>Depois seguimos pra microcasa em Blumenau antes da maratona do parque no dia seguinte.</p>
+          <p>Depois seguimos pra Blumenau, onde também tinha banheira e aproveitamos muito antes do parque no dia seguinte.</p>
         </div>
       </article>
 
@@ -768,7 +782,7 @@
         <img src="fotos/Fotos 1 (21).jpg" alt="São Francisco do Sul" loading="lazy" />
         <div class="photo-info">
           <span class="photo-tag">17/10/2026</span>
-          <h4>São Francisco do Sul</h4>
+          <h4>Prainha — São Francisco do Sul</h4>
           <p>Uma das minhas fotos favoritas nossas.</p>
         </div>
       </article>
@@ -816,28 +830,13 @@
       <canvas id="scratch-canvas" width="340" height="112"></canvas>
     </div>
 
-    <!-- VALES DO AMOR -->
-    <h2 class="section-title">Vales pra resgatar</h2>
-    <p class="section-hint">É só clicar que já abre no meu WhatsApp 😉</p>
-    <div class="coupons-grid">
-      <div class="coupon">
-        <div class="coupon-icon">🍇</div>
-        <h4>Vale Açaí na Canção Nova</h4>
-        <p>Pra gente resgatar na viagem de dezembro!</p>
-        <a class="btn-redeem" target="_blank" href="https://wa.me/5547999999999?text=Ei%20amor!%20T%C3%B4%20resgatando%20meu%20Vale%20A%C3%A7a%C3%AD%20na%20Can%C3%A7%C3%A3o%20Nova!%20%F0%9F%8D%87">Resgatar</a>
-      </div>
-      <div class="coupon">
-        <div class="coupon-icon">🎬</div>
-        <h4>Vale Filme da Sua Escolha</h4>
-        <p>Você escolhe o filme e eu levo a pipoca.</p>
-        <a class="btn-redeem" target="_blank" href="https://wa.me/5547999999999?text=Ei%20amor!%20T%C3%B4%20resgatando%20meu%20Vale%20Filme%20da%20minha%20escolha!%20%F0%9F%8E%AC">Resgatar</a>
-      </div>
-      <div class="coupon">
-        <div class="coupon-icon">🏍️</div>
-        <h4>Vale Rolê de Moto</h4>
-        <p>Um passeio surpresa no fim de semana.</p>
-        <a class="btn-redeem" target="_blank" href="https://wa.me/5547999999999?text=Ei%20amor!%20T%C3%B4%20resgatando%20meu%20Vale%20Rol%C3%AA%20de%20Moto!%20%F0%9F%8F%8D%EF%B8%8F">Resgatar</a>
-      </div>
+    <!-- VALE ÚNICO (Açaí na Canção Nova) -->
+    <h2 class="section-title">Seu vale especial</h2>
+    <div class="coupon-single">
+      <div class="coupon-icon">🍇</div>
+      <h4>Vale Açaí na Canção Nova</h4>
+      <p>Pra gente resgatar na viagem de dezembro! É só clicar abaixo que já abre no meu WhatsApp 😉</p>
+      <a class="btn-redeem" target="_blank" href="https://wa.me/5547999999999?text=Ei%20amor!%20T%C3%B4%20resgatando%20meu%20Vale%20A%C3%A7a%C3%AD%20na%20Can%C3%A7%C3%A3o%20Nova!%20%F0%9F%8D%87">Resgatar no WhatsApp</a>
     </div>
 
     <!-- CARTA FINAL COM MÁQUINA DE ESCREVER -->
@@ -846,6 +845,14 @@
       <p id="typed-letter"></p>
       <p class="letter-sign" id="letter-sign">— Felipe 💙</p>
     </section>
+
+    <!-- MAPA INTERATIVO NO FINAL -->
+    <h2 class="section-title">Nossos cantinhos &amp; viagens</h2>
+    <p class="section-hint">Toque em qualquer lugar abaixo pra voar até ele no mapa 🗺️</p>
+    <div class="map-wrapper">
+      <div id="map"></div>
+      <div class="map-btns" id="map-btns"></div>
+    </div>
 
     <!-- BOTÃO CHUVA DE CORAÇÕES -->
     <div class="hearts-btn-wrap">
@@ -990,12 +997,13 @@
         { coords: [-26.2503, -49.3789], titulo: "São Bento do Sul", desc: "Parada na escadaria rumo a Piên." },
         { coords: [-26.0983, -49.4292], titulo: "Piên (Casa de Container)", desc: "Onde rolou o pedido — 13/06/2026! E assistimos à Copa dentro da hidromassagem à noite. 💍" },
         { coords: [-26.7408, -49.1766], titulo: "Pomerode (Nugali)", desc: "Primeira parada da viagem de setembro!" },
-        { coords: [-26.8615, -49.0928], titulo: "Blumenau (Airbnb)", desc: "Microcasa (Rua Oscar Dickmann, 106) — 13 a 14/09 antes do parque." },
+        { coords: [-26.8615, -49.0928], titulo: "Blumenau", desc: "Lá também tinha banheira e aproveitamos muito! 13 a 14/09 antes do parque." },
         { coords: [-26.7944, -48.6130], titulo: "Beto Carrero", desc: "Dia incrível no parque — 14/09/2026! 🎢" },
         { coords: [-26.7640, -48.6694], titulo: "Piçarras", desc: "Viagem pra praia! 🏖️" },
         { coords: [-25.8825, -48.5747], titulo: "Guaratuba (Cristo)", desc: "Praia do Cristo! 🌊" },
-        { coords: [-26.2427, -48.6382], titulo: "São Francisco do Sul", desc: "Praia e pôr do sol de moto! ☀️" },
-        { coords: [-22.6517, -45.0089], titulo: "Canção Nova / Aparecida", desc: "Acampar na Canção Nova + 2 dias visitando Aparecida — 26/12/2026! 🙏" }
+        { coords: [-26.2244, -48.5322], titulo: "SFS (Prainha)", desc: "Praia e pôr do sol de moto na Prainha! ☀️" },
+        { coords: [-22.6517, -45.0089], titulo: "Camping Canção Nova", desc: "Cachoeira Paulista (SP) — onde vamos acampar na viagem de dezembro! ⛺" },
+        { coords: [-22.8469, -45.2297], titulo: "Aparecida (SP)", desc: "Dois dias visitando o santuário de nossa mãezinha — 26/12/2026! 🙏" }
       ];
 
       const map = L.map('map').setView([-26.25, -48.9], 8);
@@ -1016,10 +1024,11 @@
         btns.appendChild(b);
       });
 
-      // Linha pontilhada saindo de Joinville até Aparecida/Canção Nova
+      // Linha pontilhada saindo de Joinville → Canção Nova → Aparecida
       L.polyline([
         [-26.3045, -48.8487],
-        [-22.6517, -45.0089]
+        [-22.6517, -45.0089],
+        [-22.8469, -45.2297]
       ], { color: '#4c86c6', weight: 3, dashArray: '8, 8' }).addTo(map);
 
       const verTudo = document.createElement('button');
