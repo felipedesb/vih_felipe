@@ -158,13 +158,12 @@
       max-width: 340px;
       margin: 0 auto;
       z-index: 50;
-      background: rgba(255, 255, 255, 0.96);
+      background: #f8fbff;
       border: 1.5px solid var(--stitch-soft);
       color: var(--stitch-dark);
       border-radius: 99px;
       padding: 8px 12px 8px 16px;
       font-size: 0.85rem;
-      backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: space-between;
@@ -503,6 +502,15 @@
       border: 1.5px solid var(--stitch-soft);
       z-index: 1;
     }
+    .popup-img {
+      width: 100%;
+      max-width: 210px;
+      height: 140px;
+      object-fit: cover;
+      border-radius: 10px;
+      margin-top: 8px;
+      display: block;
+    }
     .map-btns {
       display: flex;
       flex-wrap: wrap;
@@ -610,7 +618,7 @@
 
     <section class="timeline">
       <article class="photo-card">
-        <img src="fotos/Fotos 1 (11).jpg" alt="Nosso primeiro encontro" loading="lazy" />
+        <img src="fotos/Fotos 1 (11).jpg" alt="Nosso primeiro encontro" loading="eager" />
         <div class="photo-info">
           <span class="photo-tag">26/01/2026</span>
           <h4>Nosso primeiro encontro</h4>
@@ -619,7 +627,7 @@
       </article>
 
       <article class="photo-card">
-        <img src="fotos/Fotos 1 (12).jpg" alt="No McDonald's" loading="lazy" />
+        <img src="fotos/Fotos 1 (12).jpg" alt="No McDonald's" loading="eager" />
         <div class="photo-info">
           <span class="photo-tag">29/01/2026</span>
           <h4>Um dia aleatório no Méqui</h4>
@@ -628,7 +636,7 @@
       </article>
 
       <article class="photo-card">
-        <img src="fotos/Fotos 1 (13).jpg" alt="Mirante" loading="lazy" />
+        <img src="fotos/Fotos 1 (13).jpg" alt="Mirante" loading="eager" />
         <div class="photo-info">
           <span class="photo-tag">07/02/2026</span>
           <h4>Mais uma ida ao Mirante</h4>
@@ -703,6 +711,26 @@
           <span class="photo-tag">28/06/2026</span>
           <h4>Festa junina no sítio</h4>
           <p>Camisa xadrez combinando e a gente dando risada no bingo.</p>
+        </div>
+      </article>
+
+      <!-- Barra Velha -->
+      <article class="photo-card">
+        <img src="fotos/Fotos 1 (22).jpg" alt="Barra Velha - Praia e Morro do Cristo" loading="lazy" />
+        <div class="photo-info">
+          <span class="photo-tag">Barra Velha • Rolê de moto</span>
+          <h4>Praia &amp; Morro do Cristo</h4>
+          <p>Final de tarde lindo de moto à beira do mar.</p>
+        </div>
+      </article>
+
+      <!-- Chiesetta Alpina - Jaraguá do Sul -->
+      <article class="photo-card">
+        <img src="fotos/Fotos 1 (24).jpg" alt="Chiesetta Alpina em Jaraguá do Sul" loading="lazy" />
+        <div class="photo-info">
+          <span class="photo-tag">Jaraguá do Sul</span>
+          <h4>Chiesetta Alpina</h4>
+          <p>Visual lá de cima e esse sorrisão lindo.</p>
         </div>
       </article>
 
@@ -988,17 +1016,19 @@
     canvas.addEventListener('touchend', () => scratching = false);
     canvas.addEventListener('touchmove', (e) => { e.preventDefault(); scratch(e); }, { passive: false });
 
-    // ===== MAPA INTERATIVO (com proteção try/catch) =====
+    // ===== MAPA INTERATIVO (com fotos nos balões e proteção try/catch) =====
     try {
       const locais = [
         { coords: [-25.986320, -48.890657], titulo: "Sítio (Garuva)", desc: "Vários fins de semana você já fez a parceria de ir lá me ajudar! 💙" },
         { coords: [-26.3045, -48.8487], titulo: "Minha casa (Joinville)", desc: "Blandina S. Pereira, 175 — onde você costuma vir nos fins de semana." },
         { coords: [-26.352218, -48.822868], titulo: "Sua casa (João Costa)", desc: "R. Colombo, 1295 — todo domingo te levando de moto! 🏍️" },
         { coords: [-26.2503, -49.3789], titulo: "São Bento do Sul", desc: "Parada na escadaria rumo a Piên." },
-        { coords: [-26.0983, -49.4292], titulo: "Piên (Casa de Container)", desc: "Onde rolou o pedido — 13/06/2026! E assistimos à Copa dentro da hidromassagem à noite. 💍" },
-        { coords: [-26.7408, -49.1766], titulo: "Pomerode (Nugali)", desc: "Primeira parada da viagem de setembro!" },
-        { coords: [-26.8615, -49.0928], titulo: "Blumenau", desc: "Lá também tinha banheira e aproveitamos muito! 13 a 14/09 antes do parque." },
+        { coords: [-26.0983, -49.4292], titulo: "Piên (Casa de Container)", desc: "Onde rolou o pedido — 13/06/2026! E assistimos à Copa dentro da hidromassagem à noite. 💍", img: "fotos/Fotos 1 (26).jpg" },
+        { coords: [-26.4731, -49.0226], titulo: "Chiesetta Alpina (Jaraguá)", desc: "Visual incrível lá de cima em Jaraguá do Sul! ⛪", img: "fotos/Fotos 1 (24).jpg" },
+        { coords: [-26.7408, -49.1766], titulo: "Pomerode (Nugali)", desc: "Portal de Pomerode e chocolate na Nugali! 🍫", img: "fotos/Fotos 1 (27).jpg" },
+        { coords: [-26.8615, -49.0928], titulo: "Blumenau", desc: "Lá também tinha banheira e aproveitamos muito! 13 a 14/09 antes do parque.", img: "fotos/Fotos 1 (23).jpg" },
         { coords: [-26.7944, -48.6130], titulo: "Beto Carrero", desc: "Dia incrível no parque — 14/09/2026! 🎢" },
+        { coords: [-26.6317, -48.6852], titulo: "Barra Velha", desc: "Praia e Morro do Cristo de moto! 🌅", img: "fotos/Fotos 1 (22).jpg" },
         { coords: [-26.7640, -48.6694], titulo: "Piçarras", desc: "Viagem pra praia! 🏖️" },
         { coords: [-25.8825, -48.5747], titulo: "Guaratuba (Cristo)", desc: "Praia do Cristo! 🌊" },
         { coords: [-26.2244, -48.5322], titulo: "SFS (Prainha)", desc: "Praia e pôr do sol de moto na Prainha! ☀️" },
@@ -1013,8 +1043,9 @@
 
       const btns = document.getElementById('map-btns');
       locais.forEach(p => {
+        const imgHtml = p.img ? `<img src="${p.img}" alt="${p.titulo}" class="popup-img" loading="lazy" />` : '';
         const marker = L.marker(p.coords).addTo(map)
-          .bindPopup(`<b>${p.titulo}</b><br>${p.desc}`);
+          .bindPopup(`<b>${p.titulo}</b><br>${p.desc}${imgHtml}`);
         const b = document.createElement('button');
         b.textContent = p.titulo.split(' (')[0];
         b.onclick = () => {
