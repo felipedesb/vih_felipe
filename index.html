@@ -160,10 +160,7 @@
       font-weight: 700;
       color: var(--stitch-dark);
     }
-    .music-controls {
-      display: flex;
-      gap: 6px;
-    }
+    .music-controls { display: flex; gap: 6px; }
     .music-controls button {
       background: var(--bg-accent);
       border: none;
@@ -177,9 +174,6 @@
       align-items: center;
       justify-content: center;
       font-weight: 700;
-    }
-    .music-controls button:active {
-      background: var(--stitch-soft);
     }
 
     /* Contadores */
@@ -210,27 +204,30 @@
       font-size: 1.45rem;
       color: var(--stitch-dark);
     }
-    .counter-sub {
-      font-size: 0.8rem;
-      color: var(--muted);
-      margin-top: 2px;
-    }
+    .counter-sub { font-size: 0.8rem; color: var(--muted); margin-top: 2px; }
 
     .section-title {
       font-family: 'Fredoka', sans-serif;
       font-size: 1.7rem;
       text-align: center;
       color: var(--stitch-dark);
-      margin: 36px 0 20px;
+      margin: 40px 0 18px;
+    }
+    .section-hint {
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--stitch-blue);
+      font-weight: 700;
+      margin: -10px 0 18px;
     }
 
     .timeline {
       display: flex;
       flex-direction: column;
-      gap: 22px;
+      gap: 24px;
     }
 
-    /* Estilo polaroid/caderno limpo */
+    /* Polaroid comum (com flip opcional nas especiais) */
     .photo-card {
       background: var(--card);
       border-radius: 22px;
@@ -246,9 +243,7 @@
       display: block;
       background: var(--bg-accent);
     }
-    .photo-info {
-      padding: 14px 8px 2px;
-    }
+    .photo-info { padding: 14px 8px 2px; }
     .photo-tag {
       display: inline-block;
       background: #eaf3fc;
@@ -266,11 +261,7 @@
       color: var(--stitch-dark);
       font-weight: 500;
     }
-    .photo-info p {
-      font-size: 0.94rem;
-      color: var(--muted);
-      line-height: 1.5;
-    }
+    .photo-info p { font-size: 0.94rem; color: var(--muted); line-height: 1.5; }
 
     .photo-card.highlight {
       border: 2px solid var(--stitch-pink);
@@ -280,6 +271,72 @@
       background: #fde8ee;
       color: #b85370;
     }
+
+    /* Polaroid Flip (destaque interativo) */
+    .flip-card {
+      perspective: 1000px;
+      max-width: 380px;
+      width: 100%;
+      height: 410px;
+      margin: 0 auto;
+      cursor: pointer;
+    }
+    .flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transition: transform 0.65s cubic-bezier(0.4, 0.2, 0.2, 1);
+      transform-style: preserve-3d;
+    }
+    .flip-card.flipped .flip-inner { transform: rotateY(180deg); }
+    .flip-front, .flip-back {
+      position: absolute;
+      inset: 0;
+      backface-visibility: hidden;
+      background: #fff;
+      border-radius: 22px;
+      border: 2px solid var(--stitch-pink);
+      box-shadow: 0 10px 24px rgba(37, 75, 115, 0.12);
+      padding: 14px 14px 20px;
+      display: flex;
+      flex-direction: column;
+    }
+    .flip-front img {
+      width: 100%;
+      height: 290px;
+      object-fit: cover;
+      border-radius: 14px;
+      background: var(--bg-accent);
+    }
+    .flip-front .caption {
+      margin-top: 12px;
+      text-align: center;
+      font-family: 'Fredoka', sans-serif;
+      color: var(--stitch-dark);
+      font-size: 1.12rem;
+    }
+    .flip-front .sub {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--stitch-blue);
+      font-weight: 700;
+      margin-top: 2px;
+    }
+    .flip-back {
+      transform: rotateY(180deg);
+      background: linear-gradient(145deg, #fff9fb 0%, #eaf3fc 100%);
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 28px;
+    }
+    .flip-back h4 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--stitch-dark);
+      margin-bottom: 10px;
+      font-size: 1.25rem;
+    }
+    .flip-back p { color: var(--text); font-size: 0.96rem; line-height: 1.6; }
 
     /* Card em construção — Viagem para Aparecida */
     .photo-card.coming-soon {
@@ -298,9 +355,7 @@
       align-items: center;
       gap: 8px;
     }
-    .coming-soon-icon {
-      font-size: 2.6rem;
-    }
+    .coming-soon-icon { font-size: 2.3rem; }
     .coming-soon-countdown {
       font-family: 'Fredoka', sans-serif;
       font-size: 1.25rem;
@@ -316,37 +371,78 @@
       color: var(--stitch-dark);
     }
 
-    /* Recadinhos */
-    .notes-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
-    }
-    .note-card {
-      background: #fff;
-      border: 2px dashed var(--stitch-soft);
+    /* Raspadinha */
+    .scratch-box {
+      position: relative;
+      width: 100%;
+      max-width: 340px;
+      height: 112px;
+      margin: 0 auto;
       border-radius: 18px;
-      padding: 18px;
-      text-align: center;
-      cursor: pointer;
-      transition: transform 0.2s ease, background 0.2s ease;
-      min-height: 105px;
+      overflow: hidden;
+      border: 2px solid var(--stitch-soft);
+      box-shadow: 0 6px 18px rgba(37, 75, 115, 0.08);
+      user-select: none;
+    }
+    .scratch-secret {
+      position: absolute;
+      inset: 0;
+      background: #fff;
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 0.94rem;
-      font-weight: 600;
-      color: var(--stitch-blue);
-      line-height: 1.45;
-    }
-    .note-card:hover { transform: translateY(-2px); }
-    .note-card.revealed {
-      background: #eaf3fc;
-      border-style: solid;
-      border-color: var(--stitch-blue);
+      text-align: center;
+      padding: 14px;
+      font-weight: 700;
       color: var(--stitch-dark);
+      font-size: 0.96rem;
     }
+    #scratch-canvas {
+      position: absolute;
+      inset: 0;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    /* Vales do Amor */
+    .coupons-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 14px;
+      margin-top: 10px;
+    }
+    .coupon {
+      background: #fff;
+      border: 2px dashed var(--stitch-blue);
+      border-radius: 18px;
+      padding: 18px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 6px 16px rgba(37, 75, 115, 0.06);
+    }
+    .coupon-icon { font-size: 2rem; }
+    .coupon h4 {
+      font-family: 'Fredoka', sans-serif;
+      color: var(--stitch-dark);
+      font-size: 1.05rem;
+    }
+    .coupon p { font-size: 0.85rem; color: var(--muted); }
+    .btn-redeem {
+      background: var(--stitch-blue);
+      color: #fff;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 99px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+    .btn-redeem:hover { background: var(--stitch-dark); }
 
     .final-letter {
       margin-top: 44px;
@@ -418,7 +514,6 @@
     <h2 class="section-title">Nossas fotos</h2>
 
     <section class="timeline">
-      <!-- 1 -->
       <article class="photo-card">
         <img src="fotos/Fotos 1 (11).jpg" alt="Nosso primeiro encontro" loading="lazy" />
         <div class="photo-info">
@@ -428,7 +523,6 @@
         </div>
       </article>
 
-      <!-- 2 -->
       <article class="photo-card">
         <img src="fotos/Fotos 1 (12).jpg" alt="No McDonald's" loading="lazy" />
         <div class="photo-info">
@@ -438,7 +532,6 @@
         </div>
       </article>
 
-      <!-- 3 -->
       <article class="photo-card">
         <img src="fotos/Fotos 1 (13).jpg" alt="Mirante" loading="lazy" />
         <div class="photo-info">
@@ -448,7 +541,6 @@
         </div>
       </article>
 
-      <!-- 4 -->
       <article class="photo-card">
         <img src="fotos/Fotos 1 (14).jpg" alt="Aniversário da Vih" loading="lazy" />
         <div class="photo-info">
@@ -458,7 +550,6 @@
         </div>
       </article>
 
-      <!-- 5 -->
       <article class="photo-card">
         <img src="fotos/Fotos 1 (15).jpg" alt="Serra Dona Francisca" loading="lazy" />
         <div class="photo-info">
@@ -468,7 +559,6 @@
         </div>
       </article>
 
-      <!-- 6 -->
       <article class="photo-card">
         <img src="fotos/Fotos 1 (16).jpg" alt="São Bento do Sul" loading="lazy" />
         <div class="photo-info">
@@ -478,17 +568,22 @@
         </div>
       </article>
 
-      <!-- 7 -->
-      <article class="photo-card highlight">
-        <img src="fotos/Fotos 1 (20).jpg" alt="O pedido de namoro em Piên" loading="lazy" />
-        <div class="photo-info">
-          <span class="photo-tag">13/06/2026 • O pedido</span>
-          <h4>Piên</h4>
-          <p>O dia que a gente começou a namorar de verdade.</p>
+      <!-- POLAROID INTERATIVA (Piên — O Pedido) -->
+      <div class="flip-card" onclick="this.classList.toggle('flipped')">
+        <div class="flip-inner">
+          <div class="flip-front">
+            <img src="fotos/Fotos 1 (20).jpg" alt="O pedido de namoro em Piên" />
+            <div class="caption">Piên • 13/06/2026 💍</div>
+            <div class="sub">Toque na foto para ler o verso 💌</div>
+          </div>
+          <div class="flip-back">
+            <h4>O dia do pedido 💙</h4>
+            <p>Foi o dia que a gente começou a namorar de verdade. Um dos momentos mais especiais desse ano — obrigado por ter dito sim!</p>
+            <span style="margin-top: 14px; font-size: 0.8rem; color: var(--muted);">(Toque de novo para voltar)</span>
+          </div>
         </div>
-      </article>
+      </div>
 
-      <!-- 8 -->
       <article class="photo-card">
         <img src="fotos/Fotos 1 (17).jpg" alt="Registros em Piên" loading="lazy" />
         <div class="photo-info">
@@ -498,7 +593,6 @@
         </div>
       </article>
 
-      <!-- 9 -->
       <article class="photo-card">
         <img src="fotos/Fotos 1 (1).jpg" alt="Piên já namorando" loading="lazy" />
         <div class="photo-info">
@@ -508,7 +602,6 @@
         </div>
       </article>
 
-      <!-- 10 -->
       <article class="photo-card">
         <img src="fotos/Fotos 1 (9).jpg" alt="Festa junina e bingo" loading="lazy" />
         <div class="photo-info">
@@ -518,7 +611,6 @@
         </div>
       </article>
 
-      <!-- 11 -->
       <article class="photo-card">
         <img src="fotos/Fotos 1 (10).jpg" alt="Pomerode Nugali" loading="lazy" />
         <div class="photo-info">
@@ -528,7 +620,6 @@
         </div>
       </article>
 
-      <!-- 12 a 17 -->
       <article class="photo-card">
         <img src="fotos/Fotos 1 (2).jpg" alt="Beto Carrero World" loading="lazy" />
         <div class="photo-info">
@@ -583,7 +674,6 @@
         </div>
       </article>
 
-      <!-- 18 -->
       <article class="photo-card">
         <img src="fotos/Fotos 1 (6).jpg" alt="Dia de praia de moto" loading="lazy" />
         <div class="photo-info">
@@ -593,7 +683,6 @@
         </div>
       </article>
 
-      <!-- 19 -->
       <article class="photo-card">
         <img src="fotos/Fotos 1 (21).jpg" alt="São Francisco do Sul" loading="lazy" />
         <div class="photo-info">
@@ -603,7 +692,6 @@
         </div>
       </article>
 
-      <!-- 20 -->
       <article class="photo-card">
         <img src="fotos/Fotos 1 (7).jpg" alt="Mais um registro juntos" loading="lazy" />
         <div class="photo-info">
@@ -613,7 +701,6 @@
         </div>
       </article>
 
-      <!-- 21 -->
       <article class="photo-card highlight">
         <img src="fotos/Fotos 1 (8).jpg" alt="Formatura da Vih no Magistério" loading="lazy" />
         <div class="photo-info">
@@ -640,16 +727,35 @@
       </article>
     </section>
 
-    <h2 class="section-title">Clica pra abrir</h2>
-    <div class="notes-grid">
-      <div class="note-card" onclick="revealNote(this, 'Meu ano ficou muito melhor depois daquele oi em janeiro. 💙')">
-        Recadinho 1
+    <!-- RASPADINHA -->
+    <h2 class="section-title">Raspadinha secreta</h2>
+    <p class="section-hint">Passe o dedo na área azul abaixo 👇</p>
+    <div class="scratch-box">
+      <div class="scratch-secret">Meu ano ficou muito melhor depois daquele oi em janeiro. Te amo, amor! 💙</div>
+      <canvas id="scratch-canvas" width="340" height="112"></canvas>
+    </div>
+
+    <!-- VALES DO AMOR -->
+    <h2 class="section-title">Vales pra resgatar</h2>
+    <p class="section-hint">É só clicar que já abre no meu WhatsApp 😉</p>
+    <div class="coupons-grid">
+      <div class="coupon">
+        <div class="coupon-icon">🍇</div>
+        <h4>Vale Açaí na Canção Nova</h4>
+        <p>Pra gente resgatar na viagem de dezembro!</p>
+        <a class="btn-redeem" target="_blank" href="https://wa.me/5547999999999?text=Ei%20amor!%20T%C3%B4%20resgatando%20meu%20Vale%20A%C3%A7a%C3%AD%20na%20Can%C3%A7%C3%A3o%20Nova!%20%F0%9F%8D%87">Resgatar</a>
       </div>
-      <div class="note-card" onclick="revealNote(this, 'Bora pegar muita estrada ainda juntos. 🏍️')">
-        Recadinho 2
+      <div class="coupon">
+        <div class="coupon-icon">🎬</div>
+        <h4>Vale Filme da Sua Escolha</h4>
+        <p>Você escolhe o filme e eu levo a pipoca.</p>
+        <a class="btn-redeem" target="_blank" href="https://wa.me/5547999999999?text=Ei%20amor!%20T%C3%B4%20resgatando%20meu%20Vale%20Filme%20da%20minha%20escolha!%20%F0%9F%8E%AC">Resgatar</a>
       </div>
-      <div class="note-card" onclick="revealNote(this, 'Te amo muito, amor! 💙')">
-        Recadinho 3
+      <div class="coupon">
+        <div class="coupon-icon">🏍️</div>
+        <h4>Vale Rolê de Moto</h4>
+        <p>Um passeio surpresa no fim de semana.</p>
+        <a class="btn-redeem" target="_blank" href="https://wa.me/5547999999999?text=Ei%20amor!%20T%C3%B4%20resgatando%20meu%20Vale%20Rol%C3%AA%20de%20Moto!%20%F0%9F%8F%8D%EF%B8%8F">Resgatar</a>
       </div>
     </div>
 
@@ -677,7 +783,6 @@
     function formatElapsed(startDate) {
       const now = new Date();
       let diff = Math.max(0, now - startDate);
-
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       diff -= days * (1000 * 60 * 60 * 24);
       const hours = Math.floor(diff / (1000 * 60 * 60));
@@ -685,7 +790,6 @@
       const minutes = Math.floor(diff / (1000 * 60));
       diff -= minutes * (1000 * 60);
       const seconds = Math.floor(diff / 1000);
-
       return `${days}d ${hours}h ${minutes}m ${seconds}s`;
     }
 
@@ -693,18 +797,15 @@
       const el = document.getElementById('countdown-aparecida');
       const now = new Date();
       let diff = tripDate - now;
-
       if (diff <= 0) {
         el.textContent = "Chegou a hora! Em breve as fotos aqui ✨";
         return;
       }
-
       const days = Math.floor(diff / (1000 * 60 * 60 * 24));
       diff -= days * (1000 * 60 * 60 * 24);
       const hours = Math.floor(diff / (1000 * 60 * 60));
       diff -= hours * (1000 * 60 * 60);
       const minutes = Math.floor(diff / (1000 * 60));
-
       el.textContent = `Faltam ${days}d ${hours}h ${minutes}m`;
     }
 
@@ -751,9 +852,7 @@
 
     function toggleMusic() {
       if (music.paused) {
-        music.play().then(() => {
-          playPauseBtn.textContent = '⏸';
-        }).catch(() => {});
+        music.play().then(() => { playPauseBtn.textContent = '⏸'; }).catch(() => {});
       } else {
         music.pause();
         playPauseBtn.textContent = '▶';
@@ -762,11 +861,7 @@
 
     function nextTrack() {
       loadTrack(currentTrack + 1);
-      music.play().then(() => {
-        playPauseBtn.textContent = '⏸';
-      }).catch(() => {
-        playPauseBtn.textContent = '▶';
-      });
+      music.play().then(() => { playPauseBtn.textContent = '⏸'; }).catch(() => { playPauseBtn.textContent = '▶'; });
     }
 
     music.addEventListener('ended', nextTrack);
@@ -774,10 +869,37 @@
       musicTitle.textContent = "Erro ao carregar " + playlist[currentTrack].src;
     });
 
-    function revealNote(el, text) {
-      el.classList.add('revealed');
-      el.textContent = text;
+    // Raspadinha
+    const canvas = document.getElementById('scratch-canvas');
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = '#4c86c6';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 16px Nunito, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('RASPE AQUI ✨', canvas.width / 2, canvas.height / 2 + 6);
+
+    let scratching = false;
+    function scratch(e) {
+      if (!scratching) return;
+      const rect = canvas.getBoundingClientRect();
+      const scaleX = canvas.width / rect.width;
+      const scaleY = canvas.height / rect.height;
+      const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+      const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+      const x = (clientX - rect.left) * scaleX;
+      const y = (clientY - rect.top) * scaleY;
+      ctx.globalCompositeOperation = 'destination-out';
+      ctx.beginPath();
+      ctx.arc(x, y, 24, 0, Math.PI * 2);
+      ctx.fill();
     }
+    canvas.addEventListener('mousedown', () => scratching = true);
+    window.addEventListener('mouseup', () => scratching = false);
+    canvas.addEventListener('mousemove', scratch);
+    canvas.addEventListener('touchstart', (e) => { scratching = true; scratch(e); });
+    canvas.addEventListener('touchend', () => scratching = false);
+    canvas.addEventListener('touchmove', (e) => { e.preventDefault(); scratch(e); }, { passive: false });
   </script>
 </body>
 </html>
