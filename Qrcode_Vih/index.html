@@ -1,0 +1,721 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow" />
+  <title>Felipe &amp; Vih — Nossa História</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f0c14;
+      --card: #1b1624;
+      --accent: #ff4d79;
+      --accent-soft: #ff99b3;
+      --gold: #f5d08a;
+      --text: #f7f3f7;
+      --muted: #b8aec2;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: radial-gradient(circle at top, #23172e 0%, var(--bg) 60%);
+      color: var(--text);
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    #intro-screen {
+      position: fixed;
+      inset: 0;
+      background: radial-gradient(circle at center, #2d142c 0%, #0d0a12 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 24px;
+      z-index: 999;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+    }
+    #intro-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    #intro-screen h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3.1rem;
+      color: var(--accent-soft);
+      margin-bottom: 12px;
+    }
+    #intro-screen p {
+      color: var(--muted);
+      max-width: 340px;
+      margin-bottom: 28px;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+    .btn-open {
+      background: linear-gradient(135deg, var(--accent), #c92a5b);
+      color: #fff;
+      border: none;
+      padding: 16px 34px;
+      border-radius: 50px;
+      font-size: 1.05rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 0 25px rgba(255, 77, 121, 0.45);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      animation: pulse 2s infinite;
+    }
+    .btn-open:hover { transform: scale(1.05); }
+
+    @keyframes pulse {
+      0%, 100% { box-shadow: 0 0 20px rgba(255, 77, 121, 0.4); }
+      50% { box-shadow: 0 0 38px rgba(255, 77, 121, 0.85); }
+    }
+
+    .heart {
+      position: fixed;
+      top: -10vh;
+      font-size: 18px;
+      opacity: 0.65;
+      pointer-events: none;
+      z-index: 1;
+      animation: fall linear forwards;
+    }
+    @keyframes fall {
+      to { transform: translateY(115vh) rotate(360deg); opacity: 0; }
+    }
+
+    main {
+      max-width: 720px;
+      margin: 0 auto;
+      padding: 48px 18px 110px;
+      position: relative;
+      z-index: 2;
+    }
+
+    header {
+      text-align: center;
+      margin-bottom: 40px;
+    }
+    header .subtitle {
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 6px;
+    }
+    header h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 3.4rem;
+      color: #fff;
+      line-height: 1.1;
+    }
+    header p {
+      color: var(--muted);
+      margin-top: 10px;
+      font-size: 0.95rem;
+    }
+
+    #music-player {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      left: 18px;
+      max-width: 340px;
+      margin-left: auto;
+      z-index: 50;
+      background: rgba(27, 22, 36, 0.94);
+      border: 1px solid rgba(255, 77, 121, 0.65);
+      color: #fff;
+      border-radius: 50px;
+      padding: 10px 14px;
+      font-size: 0.82rem;
+      backdrop-filter: blur(10px);
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.45);
+    }
+    #music-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      flex: 1;
+      color: #ffccd9;
+      font-weight: 600;
+    }
+    .music-controls {
+      display: flex;
+      gap: 6px;
+    }
+    .music-controls button {
+      background: rgba(255, 77, 121, 0.22);
+      border: 1px solid rgba(255, 77, 121, 0.5);
+      color: #fff;
+      border-radius: 50%;
+      width: 32px;
+      height: 32px;
+      cursor: pointer;
+      font-size: 0.85rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .counters {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      margin-bottom: 48px;
+    }
+    .counter-box {
+      background: linear-gradient(145deg, #21192d, #16111e);
+      border: 1px solid rgba(255, 77, 121, 0.25);
+      border-radius: 20px;
+      padding: 20px;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.35);
+    }
+    .counter-box h3 {
+      font-size: 0.88rem;
+      color: var(--accent-soft);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      margin-bottom: 10px;
+    }
+    .counter-time {
+      font-size: 1.38rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .counter-sub {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .section-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.35rem;
+      text-align: center;
+      color: var(--accent-soft);
+      margin: 44px 0 24px;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .photo-card {
+      background: var(--card);
+      border-radius: 20px;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .photo-card.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .photo-card img {
+      width: 100%;
+      max-height: 580px;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-info {
+      padding: 18px 20px 22px;
+    }
+    .photo-tag {
+      display: inline-block;
+      background: rgba(255, 77, 121, 0.16);
+      color: var(--accent-soft);
+      font-size: 0.72rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 20px;
+      margin-bottom: 8px;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+    }
+    .photo-info h4 {
+      font-size: 1.12rem;
+      margin-bottom: 6px;
+      color: #fff;
+    }
+    .photo-info p {
+      font-size: 0.9rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    .photo-card.highlight {
+      border: 1px solid var(--gold);
+      box-shadow: 0 0 32px rgba(245, 208, 138, 0.22);
+    }
+    .photo-card.highlight .photo-tag {
+      background: rgba(245, 208, 138, 0.18);
+      color: var(--gold);
+    }
+
+    .notes-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-top: 20px;
+    }
+    .note-card {
+      background: #231a30;
+      border: 1px dashed rgba(255, 153, 179, 0.45);
+      border-radius: 16px;
+      padding: 18px;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.2s ease, background 0.3s ease;
+      min-height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.92rem;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+    .note-card:hover { transform: translateY(-3px); }
+    .note-card.revealed {
+      background: linear-gradient(135deg, #3c1830, #23162b);
+      border-style: solid;
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .final-letter {
+      margin-top: 56px;
+      background: linear-gradient(160deg, #24162c, #15101c);
+      border: 1px solid rgba(255, 77, 121, 0.35);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+    }
+    .final-letter h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.6rem;
+      color: var(--accent-soft);
+      margin-bottom: 16px;
+    }
+    .final-letter p {
+      font-size: 0.96rem;
+      line-height: 1.75;
+      color: #ece4f0;
+      margin-bottom: 14px;
+    }
+    footer {
+      text-align: center;
+      margin-top: 40px;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="intro-screen">
+    <h1>Para a minha Vih ❤️</h1>
+    <p>Preparei um cantinho só nosso para guardar um pouco de tudo o que já vivemos até aqui.</p>
+    <button class="btn-open" onclick="openSurprise()">Abrir nossa surpresa ✨</button>
+  </div>
+
+  <audio id="bg-music"></audio>
+  <div id="music-player">
+    <span id="music-title">🎵 Luan Santana</span>
+    <div class="music-controls">
+      <button onclick="toggleMusic()" id="play-pause-btn" title="Pausar/Tocar">⏸️</button>
+      <button onclick="nextTrack()" title="Próxima música">⏭️</button>
+    </div>
+  </div>
+
+  <main>
+    <header>
+      <div class="subtitle">Nossa Retrospectiva</div>
+      <h1>Felipe &amp; Vithória</h1>
+      <p>De uma conversa em janeiro para a melhor história da minha vida.</p>
+    </header>
+
+    <section class="counters">
+      <div class="counter-box">
+        <h3>💖 Namorando oficialmente</h3>
+        <div class="counter-time" id="counter-dating">carregando...</div>
+        <div class="counter-sub">Desde 13 de junho de 2026</div>
+      </div>
+      <div class="counter-box">
+        <h3>💬 Desde a primeira conversa</h3>
+        <div class="counter-time" id="counter-talking">carregando...</div>
+        <div class="counter-sub">Desde 25 de janeiro de 2026</div>
+      </div>
+    </section>
+
+    <h2 class="section-title">Nossos Momentos</h2>
+
+    <section class="timeline">
+      <!-- 1 -->
+      <article class="photo-card">
+        <img src="fotos/Fotos 1 (11).jpg" alt="Nosso primeiro encontro" />
+        <div class="photo-info">
+          <span class="photo-tag">26/01/2026 • O começo</span>
+          <h4>Nosso primeiro encontro pessoalmente</h4>
+          <p>O primeiro rolê de moto juntos até o Mirante. Foi ali que tudo começou a fazer sentido.</p>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="photo-card">
+        <img src="fotos/Fotos 1 (12).jpg" alt="No McDonald's" />
+        <div class="photo-info">
+          <span class="photo-tag">29/01/2026 • Rotina</span>
+          <h4>Um dia aleatório no McDonald's</h4>
+          <p>Porque com você até o rolê mais simples vira motivo de risada e memória boa.</p>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="photo-card">
+        <img src="fotos/Fotos 1 (13).jpg" alt="Mirante passarela de madeira" />
+        <div class="photo-info">
+          <span class="photo-tag">07/02/2026 • Joinville</span>
+          <h4>Mais uma ida ao Mirante</h4>
+          <p>Nosso lugar clássico de passear, conversar e aproveitar a companhia um do outro.</p>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="photo-card">
+        <img src="fotos/Fotos 1 (14).jpg" alt="Aniversário da Vih" />
+        <div class="photo-info">
+          <span class="photo-tag">21/02/2026 • Dia especial</span>
+          <h4>Seu aniversário &amp; o buquê do Stitch</h4>
+          <p>Ver esse sorriso quando você recebeu o presente valeu por tudo.</p>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="photo-card">
+        <img src="fotos/Fotos 1 (15).jpg" alt="Serra Dona Francisca" />
+        <div class="photo-info">
+          <span class="photo-tag">13/06/2026 • Viagem para Piên</span>
+          <h4>Mirante da Serra Dona Francisca</h4>
+          <p>Na estrada rumo a Piên, parando para admirar a serra com a melhor vista do lado.</p>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="photo-card">
+        <img src="fotos/Fotos 1 (16).jpg" alt="São Bento do Sul" />
+        <div class="photo-info">
+          <span class="photo-tag">13/06/2026 • Viagem para Piên</span>
+          <h4>Parada em São Bento do Sul</h4>
+          <p>Antes de chegar no destino, aquela foto obrigatória na escadaria da igreja.</p>
+        </div>
+      </article>
+
+      <!-- 7: O Pedido -->
+      <article class="photo-card highlight">
+        <img src="fotos/Fotos 1 (20).jpg" alt="O pedido de namoro em Piên" />
+        <div class="photo-info">
+          <span class="photo-tag">💍 13/06/2026 — O grande sim</span>
+          <h4>Piên: o dia do nosso pedido</h4>
+          <p>Foi ali que a gente começou oficialmente o capítulo mais bonito da nossa vida.</p>
+        </div>
+      </article>
+
+      <!-- 8 -->
+      <article class="photo-card">
+        <img src="fotos/Fotos 1 (17).jpg" alt="Registros em Piên" />
+        <div class="photo-info">
+          <span class="photo-tag">13/06/2026 • Viagem para Piên</span>
+          <h4>Nossos registros em Piên</h4>
+          <p>Cada detalhe dessa viagem ficou guardado para sempre na memória.</p>
+        </div>
+      </article>
+
+      <!-- 9 -->
+      <article class="photo-card">
+        <img src="fotos/Fotos 1 (1).jpg" alt="Piên já namorando" />
+        <div class="photo-info">
+          <span class="photo-tag">13/06/2026 • Piên</span>
+          <h4>Já namorando</h4>
+          <p>Aproveitando a calmaria, o sol e a sensação boa de ter você como minha namorada.</p>
+        </div>
+      </article>
+
+      <!-- 10 -->
+      <article class="photo-card">
+        <img src="fotos/Fotos 1 (9).jpg" alt="Festa junina e bingo no sítio" />
+        <div class="photo-info">
+          <span class="photo-tag">28/06/2026 • No sítio</span>
+          <h4>Festa junina e bingo</h4>
+          <p>Combinando camisa xadrez e dando risada em cada rodada de bingo.</p>
+        </div>
+      </article>
+
+      <!-- 11 -->
+      <article class="photo-card">
+        <img src="fotos/Fotos 1 (10).jpg" alt="Pomerode Nugali" />
+        <div class="photo-info">
+          <span class="photo-tag">13/09/2026 • Roteiro de viagem</span>
+          <h4>Pomerode — Fábrica da Nugali</h4>
+          <p>Saindo de Joinville, passando por Pomerode e Blumenau antes do grande dia no parque.</p>
+        </div>
+      </article>
+
+      <!-- 12 a 17: Beto Carrero -->
+      <article class="photo-card">
+        <img src="fotos/Fotos 1 (2).jpg" alt="Beto Carrero World" />
+        <div class="photo-info">
+          <span class="photo-tag">14/09/2026 • Beto Carrero World</span>
+          <h4>Um dia inesquecível no parque</h4>
+          <p>Diversão, adrenalina e muita risada do começo ao fim.</p>
+        </div>
+      </article>
+
+      <article class="photo-card">
+        <img src="fotos/Fotos 1 (3).jpg" alt="Beto Carrero World" />
+        <div class="photo-info">
+          <span class="photo-tag">14/09/2026 • Beto Carrero World</span>
+          <h4>Aproveitando cada brinquedo</h4>
+          <p>Seu sorriso diz tudo sobre como foi esse dia.</p>
+        </div>
+      </article>
+
+      <article class="photo-card">
+        <img src="fotos/Fotos 1 (18).jpg" alt="Beto Carrero World" />
+        <div class="photo-info">
+          <span class="photo-tag">14/09/2026 • Beto Carrero World</span>
+          <h4>Mais uma aventura juntos</h4>
+          <p>Cada canto do parque virou uma memória especial.</p>
+        </div>
+      </article>
+
+      <article class="photo-card">
+        <img src="fotos/Fotos 1 (19).jpg" alt="Beto Carrero World" />
+        <div class="photo-info">
+          <span class="photo-tag">14/09/2026 • Beto Carrero World</span>
+          <h4>Curtindo cada segundo</h4>
+          <p>Parceira perfeita para qualquer rolê.</p>
+        </div>
+      </article>
+
+      <article class="photo-card">
+        <img src="fotos/Fotos 1 (4).jpg" alt="Beto Carrero World" />
+        <div class="photo-info">
+          <span class="photo-tag">14/09/2026 • Beto Carrero World</span>
+          <h4>Quase fechando o dia</h4>
+          <p>Energia lá em cima mesmo depois de andar o parque inteiro.</p>
+        </div>
+      </article>
+
+      <article class="photo-card">
+        <img src="fotos/Fotos 1 (5).jpg" alt="Castelo do Beto Carrero à noite" />
+        <div class="photo-info">
+          <span class="photo-tag">14/09/2026 • Beto Carrero World</span>
+          <h4>Fechando a noite no Castelo</h4>
+          <p>Cansados, mas com a certeza de que cada segundo valeu a pena.</p>
+        </div>
+      </article>
+
+      <!-- 18 -->
+      <article class="photo-card">
+        <img src="fotos/Fotos 1 (6).jpg" alt="Dia de praia de moto" />
+        <div class="photo-info">
+          <span class="photo-tag">17/10/2026 • Bate e volta</span>
+          <h4>Dia de praia de moto</h4>
+          <p>Pé na areia, sol no rosto e mais um dia perfeito ao seu lado.</p>
+        </div>
+      </article>
+
+      <!-- 19 -->
+      <article class="photo-card">
+        <img src="fotos/Fotos 1 (21).jpg" alt="São Francisco do Sul" />
+        <div class="photo-info">
+          <span class="photo-tag">17/10/2026 • São Francisco do Sul</span>
+          <h4>Pôr do sol, moto e você</h4>
+          <p>A estrada, o mar ao fundo e a certeza de que você é a minha melhor companhia para qualquer destino.</p>
+        </div>
+      </article>
+
+      <!-- 20 -->
+      <article class="photo-card">
+        <img src="fotos/Fotos 1 (7).jpg" alt="Mais um registro juntos" />
+        <div class="photo-info">
+          <span class="photo-tag">18/10/2026 • Nós dois</span>
+          <h4>Mais uma memória nossa</h4>
+          <p>Porque qualquer momento simples ao seu lado vira especial.</p>
+        </div>
+      </article>
+
+      <!-- 21: Formatura (por último) -->
+      <article class="photo-card highlight">
+        <img src="fotos/Fotos 1 (8).jpg" alt="Formatura da Vih no Magistério" />
+        <div class="photo-info">
+          <span class="photo-tag">🏆 18/12/2026 • Orgulho gigante</span>
+          <h4>Sua formatura no Magistério</h4>
+          <p>Fechando essa retrospectiva com um dos dias mais especiais: ver você conquistando esse sonho. Tenho muito orgulho da mulher incrível que você é.</p>
+        </div>
+      </article>
+    </section>
+
+    <h2 class="section-title">Toque para revelar</h2>
+    <div class="notes-grid">
+      <div class="note-card" onclick="revealNote(this, 'Você transformou o meu ano inteiro desde aquele primeiro oi em janeiro. ❤️')">
+        Clique para abrir #1 💌
+      </div>
+      <div class="note-card" onclick="revealNote(this, 'Meu lugar favorito no mundo é na garupa ou em qualquer canto onde você esteja. 🏍️')">
+        Clique para abrir #2 💌
+      </div>
+      <div class="note-card" onclick="revealNote(this, 'Que venham muito mais viagens, risadas, conquistas e histórias juntos. ✨')">
+        Clique para abrir #3 💌
+      </div>
+    </div>
+
+    <section class="final-letter">
+      <h2>Te amo, Vih!</h2>
+      <p>
+        Fiz essa página com todo carinho para te lembrar de tudo o que já vivemos nesse ano e do quanto eu sou feliz por ter você ao meu lado.
+      </p>
+      <p>
+        Obrigado por cada rolê de moto, cada viagem, cada risada e por ser minha parceira em todos os momentos. Esse é só o começo da nossa história.
+      </p>
+      <p style="color: var(--accent-soft); font-weight: 600;">Com amor, Felipe ❤️</p>
+    </section>
+
+    <footer>
+      Feito especialmente para Vithória • 2026
+    </footer>
+  </main>
+
+  <script>
+    const datingStart = new Date('2026-06-13T00:00:00');
+    const talkingStart = new Date('2026-01-25T00:00:00');
+
+    function formatElapsed(startDate) {
+      const now = new Date();
+      let diff = Math.max(0, now - startDate);
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      diff -= days * (1000 * 60 * 60 * 24);
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      diff -= hours * (1000 * 60 * 60);
+      const minutes = Math.floor(diff / (1000 * 60));
+      diff -= minutes * (1000 * 60);
+      const seconds = Math.floor(diff / 1000);
+
+      return `${days}d ${hours}h ${minutes}m ${seconds}s`;
+    }
+
+    function updateCounters() {
+      document.getElementById('counter-dating').textContent = formatElapsed(datingStart);
+      document.getElementById('counter-talking').textContent = formatElapsed(talkingStart);
+    }
+    setInterval(updateCounters, 1000);
+    updateCounters();
+
+    const playlist = [
+      { title: "Incondicional", src: "musica1.mp3" },
+      { title: "Cantada", src: "musica2.mp3" },
+      { title: "Te Vivo", src: "musica3.mp3" },
+      { title: "Cantada (Parte 2)", src: "musica4.mp3" },
+      { title: "Chuva de Arroz", src: "musica5.mp3" },
+      { title: "Tudo Que Você Quiser", src: "musica6.mp3" }
+    ];
+
+    let currentTrack = 0;
+    let isPlaying = false;
+    const music = document.getElementById('bg-music');
+    const musicPlayer = document.getElementById('music-player');
+    const musicTitle = document.getElementById('music-title');
+    const playPauseBtn = document.getElementById('play-pause-btn');
+
+    function loadTrack(index) {
+      currentTrack = index % playlist.length;
+      music.src = playlist[currentTrack].src;
+      musicTitle.textContent = "🎵 " + playlist[currentTrack].title;
+    }
+
+    function openSurprise() {
+      document.getElementById('intro-screen').classList.add('hidden');
+      spawnHearts(24);
+      loadTrack(0);
+      musicPlayer.style.display = 'flex';
+      music.play().then(() => {
+        isPlaying = true;
+        playPauseBtn.textContent = '⏸️';
+      }).catch(() => {
+        isPlaying = false;
+        playPauseBtn.textContent = '▶️';
+      });
+    }
+
+    function toggleMusic() {
+      if (isPlaying) {
+        music.pause();
+        playPauseBtn.textContent = '▶️';
+      } else {
+        music.play();
+        playPauseBtn.textContent = '⏸️';
+      }
+      isPlaying = !isPlaying;
+    }
+
+    function nextTrack() {
+      loadTrack(currentTrack + 1);
+      music.play().then(() => {
+        isPlaying = true;
+        playPauseBtn.textContent = '⏸️';
+      }).catch(() => {});
+    }
+
+    music.addEventListener('ended', nextTrack);
+
+    function spawnHearts(count = 1) {
+      const icons = ['❤️', '💖', '✨', '💕'];
+      for (let i = 0; i < count; i++) {
+        const heart = document.createElement('div');
+        heart.className = 'heart';
+        heart.textContent = icons[Math.floor(Math.random() * icons.length)];
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (4 + Math.random() * 4) + 's';
+        heart.style.fontSize = (14 + Math.random() * 14) + 'px';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 8000);
+      }
+    }
+    setInterval(() => spawnHearts(1), 1700);
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.12 });
+
+    document.querySelectorAll('.photo-card').forEach(card => observer.observe(card));
+
+    function revealNote(el, text) {
+      el.classList.add('revealed');
+      el.textContent = text;
+    }
+  </script>
+</body>
+</html>
