@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teste do Mapa — Felipe &amp; Vih</title>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://cdn.jsdelivr.net/npm/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    body {
+      font-family: sans-serif;
+      background: #eef5fc;
+      margin: 0;
+      padding: 20px;
+      color: #243447;
+    }
+    .wrap {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+    h2 {
+      text-align: center;
+      color: #254b73;
+      margin-bottom: 12px;
+    }
+    #map {
+      height: 380px;
+      width: 100%;
+      border-radius: 20px;
+      border: 2px solid #b9d7f5;
+      box-shadow: 0 8px 22px rgba(37, 75, 115, 0.12);
+    }
+    .btns {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      justify-content: center;
+      margin-top: 14px;
+    }
+    .btns button {
+      background: #ffffff;
+      border: 1.5px solid #b9d7f5;
+      color: #254b73;
+      padding: 8px 14px;
+      border-radius: 99px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btns button:hover {
+      background: #dcebfa;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h2>Nossas Viagens em 2026</h2>
+    <div id="map"></div>
+    <div class="btns" id="map-btns"></div>
+  </div>
+
+  <script>
+    const locais = [
+      { coords: [-26.3045, -48.8487], titulo: "Joinville", desc: "Nosso começo, Mirante, Méqui e sua formatura! 💙" },
+      { coords: [-26.2503, -49.3789], titulo: "São Bento do Sul", desc: "Parada na escadaria rumo a Piên." },
+      { coords: [-26.0983, -49.4292], titulo: "Piên", desc: "Onde rolou o pedido — 13/06/2026! 💍" },
+      { coords: [-26.7408, -49.1766], titulo: "Pomerode", desc: "Fábrica da Nugali — 13/09/2026." },
+      { coords: [-26.7944, -48.6130], titulo: "Beto Carrero", desc: "Dia incrível no parque — 14/09/2026!" },
+      { coords: [-26.2427, -48.6382], titulo: "São Francisco do Sul", desc: "Praia e pôr do sol de moto!" },
+      { coords: [-22.8469, -45.2297], titulo: "Aparecida (SP)", desc: "Próxima parada — 26/12/2026! 🙏" }
+    ];
+
+    const map = L.map('map').setView([-25.6, -48.2], 6);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+      attribution: '&copy; OpenStreetMap'
+    }).addTo(map);
+
+    const btns = document.getElementById('map-btns');
+
+    locais.forEach(p => {
+      const marker = L.marker(p.coords).addTo(map)
+        .bindPopup(`<b>${p.titulo}</b><br>${p.desc}`);
+
+      const b = document.createElement('button');
+      b.textContent = p.titulo;
+      b.onclick = () => {
+        map.flyTo(p.coords, 11, { duration: 1 });
+        marker.openPopup();
+      };
+      btns.appendChild(b);
+    });
+
+    // Linha pontilhada saindo de Joinville até Aparecida
+    L.polyline([
+      [-26.3045, -48.8487],
+      [-22.8469, -45.2297]
+    ], { color: '#4c86c6', weight: 3, dashArray: '8, 8' }).addTo(map);
+
+    // Botão pra ver tudo de novo
+    const verTudo = document.createElement('button');
+    verTudo.textContent = 'Ver tudo';
+    verTudo.onclick = () => map.flyTo([-25.6, -48.2], 6, { duration: 1 });
+    btns.appendChild(verTudo);
+  </script>
+</body>
+</html>
