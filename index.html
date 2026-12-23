@@ -25,7 +25,11 @@
 
     body {
       font-family: 'Nunito', sans-serif;
-      background: linear-gradient(180deg, #e5f1fc 0%, var(--bg) 35%, #f7fafe 100%);
+      background-color: var(--bg);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(185, 215, 245, 0.35) 0%, transparent 28%),
+        radial-gradient(circle at 88% 42%, rgba(244, 184, 200, 0.22) 0%, transparent 26%),
+        radial-gradient(circle at 20% 80%, rgba(185, 215, 245, 0.30) 0%, transparent 30%);
       color: var(--text);
       min-height: 100vh;
       overflow-x: hidden;
@@ -69,7 +73,7 @@
     }
     #intro-screen p {
       color: var(--muted);
-      max-width: 310px;
+      max-width: 320px;
       margin-bottom: 28px;
       font-size: 1rem;
       line-height: 1.5;
@@ -237,8 +241,7 @@
     }
     .photo-card img {
       width: 100%;
-      max-height: 540px;
-      object-fit: cover;
+      height: auto;
       border-radius: 14px;
       display: block;
       background: var(--bg-accent);
@@ -276,6 +279,41 @@
     .photo-card.highlight .photo-tag {
       background: #fde8ee;
       color: #b85370;
+    }
+
+    /* Card em construção — Viagem para Aparecida */
+    .photo-card.coming-soon {
+      background: linear-gradient(145deg, #f4f9ff 0%, #ffffff 100%);
+      border: 2px dashed var(--stitch-blue);
+      text-align: center;
+      padding: 28px 20px;
+    }
+    .coming-soon-placeholder {
+      background: var(--bg-accent);
+      border-radius: 16px;
+      padding: 26px 16px;
+      margin-bottom: 14px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+    }
+    .coming-soon-icon {
+      font-size: 2.6rem;
+    }
+    .coming-soon-countdown {
+      font-family: 'Fredoka', sans-serif;
+      font-size: 1.25rem;
+      color: var(--stitch-dark);
+      background: #fff;
+      padding: 6px 16px;
+      border-radius: 99px;
+      border: 1.5px solid var(--stitch-soft);
+      margin-top: 4px;
+    }
+    .photo-card.coming-soon .photo-tag {
+      background: #dcebfa;
+      color: var(--stitch-dark);
     }
 
     /* Recadinhos */
@@ -342,7 +380,7 @@
 <body>
 
   <div id="intro-screen">
-    <span class="stitch-badge">Te amo, fofinha💙</span>
+    <span class="stitch-badge">Te amo, fofinha 💙</span>
     <h1>Oi, Amor!</h1>
     <p>Fiz essa página pra juntar algumas fotos de 2026. Que excelente ano que Deus nos permitiu viver!</p>
     <button class="btn-open" onclick="openSurprise()">Abrir surpresa</button>
@@ -456,7 +494,7 @@
         <div class="photo-info">
           <span class="photo-tag">13/06/2026</span>
           <h4>Ainda em Piên</h4>
-          <p>Dia leve, sem pressa em um bom lugar e com uma boa companhia</p>
+          <p>Dia leve, sem pressa em um bom lugar e com uma boa companhia.</p>
         </div>
       </article>
 
@@ -584,6 +622,22 @@
           <p>Orgulho gigante de você. Parabéns por essa conquista, você merece demais.</p>
         </div>
       </article>
+
+      <!-- Em construção — Viagem para Aparecida -->
+      <article class="photo-card coming-soon">
+        <div class="coming-soon-placeholder">
+          <span class="coming-soon-icon">🛣️💙</span>
+          <span style="font-size: 0.85rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;">
+            Em construção
+          </span>
+          <div class="coming-soon-countdown" id="countdown-aparecida">carregando...</div>
+        </div>
+        <div class="photo-info">
+          <span class="photo-tag">26/12/2026 • Próximo capítulo</span>
+          <h4>Nossa viagem pra Aparecida</h4>
+          <p>Se Deus quiser, logo depois do Natal a gente pega a estrada com a sua família. Esse espaço já tá reservado pras próximas fotos!</p>
+        </div>
+      </article>
     </section>
 
     <h2 class="section-title">Clica pra abrir</h2>
@@ -618,6 +672,7 @@
   <script>
     const datingStart = new Date('2026-06-13T00:00:00');
     const talkingStart = new Date('2026-01-25T00:00:00');
+    const tripDate = new Date('2026-12-26T04:00:00');
 
     function formatElapsed(startDate) {
       const now = new Date();
@@ -634,9 +689,29 @@
       return `${days}d ${hours}h ${minutes}m ${seconds}s`;
     }
 
+    function updateAparecidaCountdown() {
+      const el = document.getElementById('countdown-aparecida');
+      const now = new Date();
+      let diff = tripDate - now;
+
+      if (diff <= 0) {
+        el.textContent = "Chegou a hora! Em breve as fotos aqui ✨";
+        return;
+      }
+
+      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+      diff -= days * (1000 * 60 * 60 * 24);
+      const hours = Math.floor(diff / (1000 * 60 * 60));
+      diff -= hours * (1000 * 60 * 60);
+      const minutes = Math.floor(diff / (1000 * 60));
+
+      el.textContent = `Faltam ${days}d ${hours}h ${minutes}m`;
+    }
+
     function updateCounters() {
       document.getElementById('counter-dating').textContent = formatElapsed(datingStart);
       document.getElementById('counter-talking').textContent = formatElapsed(talkingStart);
+      updateAparecidaCountdown();
     }
     setInterval(updateCounters, 1000);
     updateCounters();
