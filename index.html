@@ -358,39 +358,6 @@
     }
     .flip-back p { color: var(--text); font-size: 0.96rem; line-height: 1.6; }
 
-    /* Card em construção — Aparecida */
-    .photo-card.coming-soon {
-      background: linear-gradient(145deg, #f4f9ff 0%, #ffffff 100%);
-      border: 2px dashed var(--stitch-blue);
-      text-align: center;
-      padding: 28px 20px;
-    }
-    .coming-soon-placeholder {
-      background: var(--bg-accent);
-      border-radius: 16px;
-      padding: 26px 16px;
-      margin-bottom: 14px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 8px;
-    }
-    .coming-soon-icon { font-size: 2.3rem; }
-    .coming-soon-countdown {
-      font-family: 'Fredoka', sans-serif;
-      font-size: 1.25rem;
-      color: var(--stitch-dark);
-      background: #fff;
-      padding: 6px 16px;
-      border-radius: 99px;
-      border: 1.5px solid var(--stitch-soft);
-      margin-top: 4px;
-    }
-    .photo-card.coming-soon .photo-tag {
-      background: #dcebfa;
-      color: var(--stitch-dark);
-    }
-
     /* Card especial — O Verdadeiro Sentido do Natal */
     .christmas-faith-card {
       margin-top: 32px;
@@ -890,19 +857,13 @@
         </div>
       </article>
 
-      <!-- Em construção — Viagem para Aparecida -->
-      <article class="photo-card coming-soon">
-        <div class="coming-soon-placeholder">
-          <span class="coming-soon-icon">🛣️💙˗ˏˋ ✞ ˎˊ˗</span>
-          <span style="font-size: 0.85rem; color: var(--muted); font-weight: 700; text-transform: uppercase; letter-spacing: 0.8px;">
-            Em construção
-          </span>
-          <div class="coming-soon-countdown" id="countdown-aparecida">carregando...</div>
-        </div>
+      <!-- Viagem para Aparecida -->
+      <article class="photo-card highlight">
+        <img src="fotos/Fotos 1 (37).jpg" alt="Nossa viagem pra Aparecida" loading="lazy" />
         <div class="photo-info">
-          <span class="photo-tag">26/12/2026 • Próximo capítulo</span>
+          <span class="photo-tag">26/12/2026 • Acontecendo agora ✞</span>
           <h4>Nossa viagem pra Aparecida</h4>
-          <p>Acampando no camping da Canção Nova e visitando o santuário de nossa mãezinha. Esse espaço já tá reservado pras próximas fotos!</p>
+          <p>Acampando na Canção Nova e visitando o santuário de nossa mãezinha. Que momento especial estarmos vivendo isso juntos!</p>
         </div>
       </article>
     </section>
@@ -973,7 +934,6 @@
     // ===== CONTADORES =====
     const datingStart = new Date('2026-06-13T00:00:00');
     const talkingStart = new Date('2026-01-25T00:00:00');
-    const tripDate = new Date('2026-12-26T04:00:00');
 
     function formatElapsed(startDate) {
       const now = new Date();
@@ -988,26 +948,9 @@
       return `${days}d ${hours}h ${minutes}m ${seconds}s`;
     }
 
-    function updateAparecidaCountdown() {
-      const el = document.getElementById('countdown-aparecida');
-      const now = new Date();
-      let diff = tripDate - now;
-      if (diff <= 0) {
-        el.textContent = "Chegou a hora! Em breve as fotos aqui ✨";
-        return;
-      }
-      const days = Math.floor(diff / (1000 * 60 * 60 * 24));
-      diff -= days * (1000 * 60 * 60 * 24);
-      const hours = Math.floor(diff / (1000 * 60 * 60));
-      diff -= hours * (1000 * 60 * 60);
-      const minutes = Math.floor(diff / (1000 * 60));
-      el.textContent = `Faltam ${days}d ${hours}h ${minutes}m`;
-    }
-
     function updateCounters() {
       document.getElementById('counter-dating').textContent = formatElapsed(datingStart);
       document.getElementById('counter-talking').textContent = formatElapsed(talkingStart);
-      updateAparecidaCountdown();
     }
     setInterval(updateCounters, 1000);
     updateCounters();
@@ -1111,7 +1054,7 @@
         { coords: [-26.7640, -48.6694], titulo: "Piçarras", desc: "Viagem pra praia! 🏖️", img: "fotos/Fotos 1 (33).jpg" },
         { coords: [-26.2244, -48.5322], titulo: "SFS (Prainha)", desc: "Praia e pôr do sol de moto na Prainha! ☀️", img: "fotos/Fotos 1 (31).jpg" },
         { coords: [-22.660764, -45.000879], titulo: "Camping Canção Nova", desc: "Cachoeira Paulista (SP) — Viagem de dezembro! ⛺" },
-        { coords: [-22.8469, -45.2297], titulo: "Aparecida (SP)", desc: "Visitando o santuário de nossa mãezinha — 26/12/2026! 🙏" }
+        { coords: [-22.8469, -45.2297], titulo: "Aparecida (SP)", desc: "Visitando o santuário de nossa mãezinha — 26/12/2026! 🙏", img: "fotos/Fotos 1 (37).jpg" }
       ];
 
       const map = L.map('map').setView([-26.25, -48.9], 8);
